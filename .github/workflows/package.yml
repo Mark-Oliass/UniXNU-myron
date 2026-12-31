@@ -95,6 +95,10 @@ jobs:
           cp device/uefi-overlay/Resources/Configs/myron.toml uefi-myron/Resources/Configs/myron.toml
           cp device/uefi-overlay/Resources/DTBs/myron.dtb uefi-myron/Resources/DTBs/myron.dtb
           cp device/uefi-overlay/BootShim/BootShim.S uefi-myron/BootShim/BootShim.S
+          # upstream master no longer ships these Mu patches; keep ours without clobbering upstream's
+          for p in Gic-Spurious iceland-assert-no-halt; do
+            [ -f "uefi-myron/Resources/MuPatches/$p.patch" ] || cp "device/uefi-overlay/Resources/MuPatches/$p.patch" uefi-myron/Resources/MuPatches/
+          done
 
       - name: select Xcode
         run: |
