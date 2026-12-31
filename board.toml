@@ -57,7 +57,7 @@ include_dirs = ["soc:dts"]
 config = "myron"
 dsc = "Platforms/Xiaomi/myronPkg/myron.dsc"
 fd = "Build/myronPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
-submodules = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+submodules = ["Common/Mu", "Common/Mu_OEM_Sample"]  # nested openssl/brotli etc. live under Mu_Basecore (pre-initialized separately)
 patches = [
   "Resources/MuPatches/Boot-Manager.patch",
   "Resources/MuPatches/Timer.patch",
