@@ -80,4 +80,4 @@ READ_LOCK_STATUS   = TRUE
     }
   }
 
-  !include SiliciumPkg/Rules.fdf.inc
+  !include SiliciumPkg/Common.fdf.inc
