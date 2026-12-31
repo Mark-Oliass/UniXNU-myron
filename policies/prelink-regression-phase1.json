@@ -11,6 +11,21 @@
     }
   },
   "stubbed": {
+    "com.apple.driver.AppleM2ScalerCSCDriver": {
+      "0xfffffe000ad94128": 1
+    },
+    "com.apple.filesystems.apfs": {
+      "0xfffffe000ad94128": 1
+    },
+    "com.apple.iokit.IOAVFamily": {
+      "0xfffffe000ad94128": 1
+    },
+    "com.apple.iokit.IOHDCPFamily": {
+      "0xfffffe000ad94128": 1
+    },
+    "com.apple.security.sandbox": {
+      "0xfffffe000ad94128": 1
+    },
     "com.apple.driver.AppleARMPlatform": {
       "0xfffffe000aebcc3c": 1,
       "0xfffffe000aebdee4": 1,
