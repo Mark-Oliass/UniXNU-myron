@@ -43,7 +43,12 @@ concurrency:
 
 jobs:
   package:
-    runs-on: macos-26
+    # macos-26 (arm64) queue is capacity-starved (Dec 2026): hosted runners never
+    # acquired the job ("not acquired ... multiple attempts"). Intel pool is separate
+    # and the spec is better for XNU builds (4 vCPU / 14 GB vs 3 vCPU / 7 GB).
+    # Xcode 26 + Homebrew toolchain are present on macos-26-intel; XNU/UEFI cross
+    # build to arm64e natively from x86_64 hosts.
+    runs-on: macos-26-intel
     timeout-minutes: 360
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
