@@ -106,7 +106,8 @@ UINT8
 GetFontScale ()
 {
   UINT32 ShorterDimension = (FB_WIDTH < FB_HEIGHT) ? FB_WIDTH : FB_HEIGHT;
-  return (ShorterDimension < 426) ? 1 : (UINT8)(ShorterDimension / 426);
+  // myron bring-up: 4x font so the panel console is readable through a 720p laptop webcam
+  return (ShorterDimension < 426) ? 1 : 4;
 }
 
 VOID
