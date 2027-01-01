@@ -119,7 +119,7 @@ kernel-ctrr-to-be-enabled = 0
 [payload]
 volume = "MYRONESP"
 size_mib = 192
-timeout = -1  # menu: wait for keypress when input present (fallback 10s otherwise); was 1s, unreadable on-device
+timeout = 2  # menu countdown; after a failed boot UniXNU auto-shows the log QR (Main.c local patch)
 loader = "firmware"
 title = "UniXNU iOS 27 (myron)"
 # 16 GB unit baseline: 0x8c0000000 + 12 GiB (update to 0x240000000 if hardware audit reports 12 GB RAM).
