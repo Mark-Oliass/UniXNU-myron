@@ -62,6 +62,9 @@
   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
   UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
 
+  # bring-up log dumper
+  AdvancedLoggerAccessLib|AdvLoggerPkg/Library/AdvancedLoggerAccessLib/AdvancedLoggerAccessLib.inf
+
 [LibraryClasses.common.DXE_DRIVER, LibraryClasses.common.UEFI_APPLICATION, LibraryClasses.common.UEFI_DRIVER]
   HobLib|MdePkg/Library/DxeHobLib/DxeHobLib.inf
 
@@ -71,3 +74,5 @@
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
+  # bring-up telemetry: mirror Mu AdvancedLogger into NV variable UniXNULog
+  myronPkg/Drivers/UniXNULogDumpDxe/UniXNULogDumpDxe.inf

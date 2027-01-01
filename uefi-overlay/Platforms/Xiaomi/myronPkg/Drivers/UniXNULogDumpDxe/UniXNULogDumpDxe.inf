@@ -1,0 +1,38 @@
+## @file
+#  Dumps the Mu AdvancedLogger buffer to a non-volatile EFI variable on a
+#  periodic timer so bring-up logs survive reboot into Android.
+#
+#  Copyright (c) 2027, UniXNU-myron contributors. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UniXNULogDumpDxe
+  FILE_GUID                      = 4d3f1b9e-7c2a-4f58-9b64-2e8ad0c51a77
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UniXNULogDumpDxeEntry
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AdvLoggerPkg/AdvLoggerPkg.dec
+
+[Sources]
+  UniXNULogDumpDxe.c
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  AdvancedLoggerAccessLib
+
+[Guids]
+  gEfiGlobalVariableGuid
+
+[Depex]
+  TRUE

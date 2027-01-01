@@ -51,6 +51,7 @@ READ_LOCK_STATUS   = TRUE
   INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   INF UniXNUPkg/Application/UniXNU/UniXNU.inf
   INF DarwinBootPkg/Driver/DarwinBoot.inf
+  INF myronPkg/Drivers/UniXNULogDumpDxe/UniXNULogDumpDxe.inf
 
   !include QcomPkg/Extra.fdf.inc
 
