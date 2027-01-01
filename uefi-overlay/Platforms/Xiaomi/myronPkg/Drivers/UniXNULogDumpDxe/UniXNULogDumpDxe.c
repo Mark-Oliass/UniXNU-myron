@@ -8,6 +8,7 @@
 **/
 
 #include <Uefi.h>
+#include <Protocol/AdvancedLogger.h>
 #include <Library/UefiDriverEntryPoint.h>
 #include <Library/UefiBootServicesTableLib.h>
 #include <Library/UefiRuntimeServicesTableLib.h>
