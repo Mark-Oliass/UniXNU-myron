@@ -34,7 +34,7 @@ SnapshotAndStore (
   VOID
   )
 {
-  ADVANCED_LOGGER_ACCESS_MESSAGE_LINE_ENTRY  Line;
+  ADVANCED_LOGGER_ACCESS_MESSAGE_BLOCK_ENTRY   Block;
   UINTN                                      Total;
   UINTN                                      Skip;
   CHAR8                                      *Tail;
@@ -42,11 +42,11 @@ SnapshotAndStore (
 
   ZeroMem (mScratch, LOG_WORK_BYTES);
   Total = 0;
-  ZeroMem (&Line, sizeof (Line));
-  while (AdvancedLoggerAccessLibGetNextMessageLine (&Line) != EFI_END_OF_FILE) {
-    if ((Line.MessageLen > 0) && (Total + Line.MessageLen < LOG_WORK_BYTES)) {
-      CopyMem (mScratch + Total, Line.Message, Line.MessageLen);
-      Total += Line.MessageLen;
+  ZeroMem (&Block, sizeof (Block));
+  while (AdvancedLoggerAccessLibGetNextMessageBlock (&Block) != EFI_END_OF_FILE) {
+    if ((Block.MessageLen > 0) && (Total + Block.MessageLen < LOG_WORK_BYTES)) {
+      CopyMem (mScratch + Total, Block.Message, Block.MessageLen);
+      Total += Block.MessageLen;
     }
   }
 
