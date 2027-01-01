@@ -164,6 +164,12 @@ apple_auth_compat = false
 data_gib = 16
 trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
 
+[userdata]
+# GPT geometry of myron userdata (sda34), read on device 2027-01-01 (4 KiB logical sectors)
+first_lba = 0x39f200
+last_lba = 0xf5debfa
+lba_bytes = 4096
+
 [package]
 unixnu = "../UniXNU"
 
